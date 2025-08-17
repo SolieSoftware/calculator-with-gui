@@ -76,7 +76,7 @@ void Calculator::Draw() {
     ImGui::SameLine();
     if (ImGui::Button("C", buttonSize)) clear();
     ImGui::SameLine();
-    if (ImGui::Button("<-", buttonSize)) backspace();
+    if (ImGui::Button("<-", buttonSize) || ImGui::IsKeyPressed(ImGuiKey_Backspace)) backspace();
 
     if (ImGui::Button("Hist", buttonSize)) toggleHistory();
     ImGui::SameLine();
@@ -111,52 +111,52 @@ void Calculator::Draw() {
 
         // Number pad and operations
     // Row 1: 7 8 9 /
-    if (ImGui::Button("7", buttonSize)) appendDigit("7");
+    if (ImGui::Button("7", buttonSize) || ImGui::IsKeyPressed(ImGuiKey_7)) appendDigit("7");
     ImGui::SameLine();
-    if (ImGui::Button("8", buttonSize)) appendDigit("8");
+    if (ImGui::Button("8", buttonSize) || ImGui::IsKeyPressed(ImGuiKey_8)) appendDigit("8");
     ImGui::SameLine();
-    if (ImGui::Button("9", buttonSize)) appendDigit("9");
+    if (ImGui::Button("9", buttonSize) || ImGui::IsKeyPressed(ImGuiKey_9)) appendDigit("9");
     ImGui::SameLine();
     ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.3f, 0.3f, 0.5f, 1.0f));
-    if (ImGui::Button("/", buttonSize)) setOperation('/');
+    if (ImGui::Button("/", buttonSize) || ImGui::IsKeyPressed(ImGuiKey_Slash)) setOperation('/');
     ImGui::PopStyleColor();
     
     // Row 2: 4 5 6 *
-    if (ImGui::Button("4", buttonSize)) appendDigit("4");
+    if (ImGui::Button("4", buttonSize) || ImGui::IsKeyPressed(ImGuiKey_4)) appendDigit("4");
     ImGui::SameLine();
-    if (ImGui::Button("5", buttonSize)) appendDigit("5");
+    if (ImGui::Button("5", buttonSize) || ImGui::IsKeyPressed(ImGuiKey_5)) appendDigit("5");
     ImGui::SameLine();
-    if (ImGui::Button("6", buttonSize)) appendDigit("6");
+    if (ImGui::Button("6", buttonSize) || ImGui::IsKeyPressed(ImGuiKey_6)) appendDigit("6");
     ImGui::SameLine();
     ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.3f, 0.3f, 0.5f, 1.0f));
-    if (ImGui::Button("*", buttonSize)) setOperation('*');
+    if (ImGui::Button("*", buttonSize) || ImGui::IsKeyPressed(ImGuiKey_K)) setOperation('*');
     ImGui::PopStyleColor();
     
     // Row 3: 1 2 3 -
-    if (ImGui::Button("1", buttonSize)) appendDigit("1");
+    if (ImGui::Button("1", buttonSize) || ImGui::IsKeyPressed(ImGuiKey_1)) appendDigit("1");
     ImGui::SameLine();
-    if (ImGui::Button("2", buttonSize)) appendDigit("2");
+    if (ImGui::Button("2", buttonSize) || ImGui::IsKeyPressed(ImGuiKey_2)) appendDigit("2");
     ImGui::SameLine();
-    if (ImGui::Button("3", buttonSize)) appendDigit("3");
+    if (ImGui::Button("3", buttonSize) || ImGui::IsKeyPressed(ImGuiKey_3)) appendDigit("3");
     ImGui::SameLine();
     ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.3f, 0.3f, 0.5f, 1.0f));
-    if (ImGui::Button("-", buttonSize)) setOperation('-');
+    if (ImGui::Button("-", buttonSize) || ImGui::IsKeyPressed(ImGuiKey_Minus)) setOperation('-');
     ImGui::PopStyleColor();
     
     // Row 4: +/- 0 . +
     if (ImGui::Button("+/-", buttonSize)) negate();
     ImGui::SameLine();
-    if (ImGui::Button("0", buttonSize)) appendDigit("0");
+    if (ImGui::Button("0", buttonSize) || ImGui::IsKeyPressed(ImGuiKey_0)) appendDigit("0");
     ImGui::SameLine();
-    if (ImGui::Button(".", buttonSize)) addDecimalPoint();
+    if (ImGui::Button(".", buttonSize) || ImGui::IsKeyPressed(ImGuiKey_Period)) addDecimalPoint();
     ImGui::SameLine();
     ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.3f, 0.3f, 0.5f, 1.0f));
-    if (ImGui::Button("+", buttonSize)) setOperation('+');
+    if (ImGui::Button("+", buttonSize) || ImGui::IsKeyPressed(ImGuiKey_Equal)) setOperation('+');
     ImGui::PopStyleColor();
     
     // Row 5: = (wide button)
     ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.2f, 0.5f, 0.2f, 1.0f));
-    if (ImGui::Button("==", ImVec2(260, 40))) calculate();
+    if (ImGui::Button("==", ImVec2(260, 40)) || ImGui::IsKeyPressed(ImGuiKey_Enter)) calculate();
     ImGui::PopStyleColor();
 
     // History window
